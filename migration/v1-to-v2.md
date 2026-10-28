@@ -233,6 +233,7 @@ Send one athlete per planned create to keep every id: with several ids in `athle
 | Duration | Integer, seconds | `{"value": 3600, "unit": "s"}`. Read in `s`; write in `s`, `min` or `h` |
 | Distance | Float, kilometers | `{"value": 12, "unit": "km"}`. Read in `km`; write in `m`, `km` or `mi` |
 | Elevation gain | Float, meters | `{"value": 80, "unit": "m"}`. Read in `m`; write in `m` or `ft` |
+| Tonnage | Not exposed | `{"value": 4250, "unit": "kg"}`. Read in `kg`; write in `kg` or `lbs`. On planned trainings, templates and plan items, a value you send replaces the total derived from the weighted sets, until you send `null` |
 | Date | `YYYY-MM-DD` | Same |
 | Time, realized events and notes (both calendars) | `hour_start` `HH:MM:SS` or `""` | `hour_start` `HH:MM:SS`, read-only: a create or update that sends it is a 400 (v1 ignored it) |
 | Time, planned trainings and competitions | `hour_start` `HH:MM:SS` or `""` | `time` (`HH:MM`) or `moment` (time of day) |
@@ -474,7 +475,7 @@ A step with neither `duration` nor `distance` is a note step, not sent to device
 | (not writable in v1) | `{"type": "zone", "zone": "Tempo", "stream": "watts"}` or `"zone": 4`: a zone of the athlete |
 | (not writable in v1) | `{"type": "rpe", "rpe": 7}`, `{"type": "rir", "rir": 2}` |
 
-Strength exercises, supersets and EMOM / For Time / AMRAP circuits could not be written in v1, so a migration does not need them. In v2 they are `kind: "exercise"` (with an `exf_...` exercise id), `superset`, `emom`, `for_time`, `amrap`; the OpenAPI schema does not detail their fields.
+Strength exercises, supersets and EMOM / For Time / AMRAP circuits could not be written in v1, so a migration does not need them. In v2 they are `kind: "exercise"` (with an `exf_...` exercise id), `superset`, `emom`, `for_time`, `amrap`; the OpenAPI schema does not detail their fields. The `superset`, `emom`, `for_time` and `amrap` blocks take an optional `name` (the block title) and `comment`.
 
 ### 8.4 Example
 
