@@ -388,7 +388,7 @@ All v2 paths are relative to `https://www.nolio.io/api/v2/`. `{id}` stands for t
 
 | v1 | v2 | Scope | What changes |
 |---|---|---|---|
-| `GET /get/metric/` | `GET metrics/values/{mtr_id}/` (list: `GET metrics/values/`) | `metrics:read` | `date` becomes `date_start`. `type` is gone: the metric type is `item` (`mti_...`), named in `GET metrics/items/`. New: `description` (free text of the value). `hour` changes from `HH:MM` or `""` to `HH:MM:SS` or `null`. `source` is a lowercase slug |
+| `GET /get/metric/` | `GET metrics/values/{mtr_id}/` (list: `GET metrics/values/`) | `metrics:read` | `date` becomes `date_start`. `type` is gone: the metric type is `item` (`mti_...`), named in `GET metrics/items/`. New: `description` (free text of the value) and `user` (`usr_...`, the athlete the value belongs to, also in `metrics.value.*` webhooks). `hour` changes from `HH:MM` or `""` to `HH:MM:SS` or `null`. `source` is a lowercase slug |
 | `POST /update/metric/` | `POST metrics/values/` and `PATCH metrics/values/{mtr_id}/` | `metrics:write` | **No upsert**, see 7.1. `metric_id` becomes `item` (`mti_...`, from `GET metrics/items/`), `new_value` becomes `value`. Adds `hour`, `description`. Deleting is new: `DELETE metrics/values/{mtr_id}/` (`metrics:delete`) |
 | `GET /get/records/` | `GET metrics/records/` | `metrics:read` | Response `{data, has_more, windows}`. `sports` takes `spt_...` ids. `cat` and `record_type` are optional: without them you get only the `windows` catalog, `data` is empty. New `top` (1 to 10). `training_id` becomes `trn_`/`cmp_`. Paces are converted to the sport's unit |
 | `GET /get/hrv/rmssd/` | `GET metrics/hrv/rmssd/` | `metrics:read` | Same parameters. `source` is a case-insensitive slug. `id` is `mtr_...`. Still a bare array |
