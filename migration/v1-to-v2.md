@@ -173,6 +173,17 @@ In a team with **several coaches**, the team blocks API writes and deletes by co
 
 Separately, an athlete can turn off API access for their coaches (`403 athlete_api_access_denied`, with `athlete_name`, reads included) or refuse coach edits such as metrics edits (`403 permission_denied`).
 
+### 4.4 Planned calendar limits (partner apps)
+
+Nolio can set limits on what a partner app writes in the planned calendar. They are fixed during the app review, and the consent screen shows them to the user.
+
+- **Event kinds.** The app writes only the planned kinds it was granted: trainings, competitions, notes, cycles, quizzes, messages. Another kind returns `403 permission_denied`, on create, edit, delete, template apply and plan apply alike.
+- **Own events only.** With this limit, the app edits or deletes only the planned events it created itself. An event planned by the user, their coach or another app returns `403 permission_denied`. This also covers changing or turning off a series rule when it would remove occurrences the app did not create.
+- **Applied plans.** With an own-events limit, deleting or re-applying a whole applied plan returns `403 permission_denied`.
+- **Recovery.** An app with limits sees and undoes only the deletions it made itself.
+
+A copy made in Nolio (duplicate) belongs to the user, not to the app. Occurrences of a series the app created through the API stay the app's.
+
 ---
 
 ## 5. Requests and responses
@@ -305,7 +316,8 @@ v1 returned plain text in most errors (for example `400 "Invalid training_id"`).
 | 403 | `missing_scope` | Scope not granted (`scopes` lists the missing ones) |
 | 403 | `team_scope_forbidden` | Team blocks this API access (section 4.3): writes and deletes by default, reads if a manager chose to |
 | 403 | `athlete_api_access_denied` | The athlete turned off API access for their coaches |
-| 403 | `permission_denied` | No active paid Nolio subscription on the app owner, athlete you do not coach, or athlete-side edit setting |
+| 403 | `permission_denied` | No active paid Nolio subscription on the app owner, athlete you do not coach, athlete-side edit setting, or a planned calendar limit of the app (section 4.4) |
+| 403 | `api_access_suspended` | Nolio suspended API access for the signed-in account or for the owner of the app. Do not retry: contact Nolio |
 | 403 | `wrong_api_version` | v1 credentials on v2 (v2 credentials on `/api/` get a v1 403) |
 | 403 | `pat_required` | An OAuth token used on `app/users/` or `app/webhook/` (use an API key of the app) |
 | 404 | `not_found` | Object does not exist **or is not visible to you**, or path without trailing slash |
